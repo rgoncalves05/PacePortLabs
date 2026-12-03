@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PacePort Labs — Participe do ecossistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000;-webkit-text-size-adjust:100%}
+a{color:#E41175}a:hover{color:#ff4fa0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(150px)}}
+@keyframes draw{0%{stroke-dashoffset:140}60%,100%{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes ring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1.15)}}
+@keyframes prog{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes lock{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-6px)}}
+@keyframes armA{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes armB{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-12deg)}}
+.a{animation-play-state:var(--ps,running)!important;transform-box:view-box}
+@media (prefers-reduced-motion: reduce){.a{animation-duration:calc(var(--d,1s)*12)!important}}
+
+html{scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*{box-sizing:border-box;min-width:0}
+.wrap{max-width:1280px;margin:0 auto;padding:clamp(20px,4vw,56px) clamp(16px,4vw,64px) clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:clamp(56px,8vw,104px);position:relative}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:clamp(15px,1.3vw,18px);letter-spacing:.14em;font-weight:700;color:#C4C4C8}
+.eyebrow i{width:28px;height:2px;background:linear-gradient(90deg,#D0121E,#E41175);flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,40px);align-items:center}
+.hero-t{display:flex;flex-direction:column;gap:clamp(16px,2vw,24px)}
+.hero-t h1{margin:0;font-size:clamp(40px,6.2vw,80px);line-height:1.04;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.hero-t p{margin:0;font-size:clamp(19px,1.8vw,23px);line-height:1.45;color:#E6E6E8;max-width:640px}
+.hero-h{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 12px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chips span{padding:8px 16px;border-radius:999px;border:1px solid #34363b;background:#0d0e10;font-size:clamp(16px,1.4vw,18px);font-weight:600}
+.hero-c{display:flex;flex-wrap:wrap;gap:14px}
+@media (min-width:1000px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"t h" "c h";column-gap:clamp(24px,4vw,56px);row-gap:clamp(24px,3vw,36px)}.hero-t{grid-area:t;align-self:end}.hero-c{grid-area:c;align-self:start}.hero-h{grid-area:h}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:800 clamp(17px,1.5vw,19px) Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:2px solid transparent;color:#fff}
+.btn-p{background:linear-gradient(135deg,#D0121E,#E41175)}.btn-p:hover{filter:brightness(1.12);color:#fff}
+.btn-s{background:transparent;border-color:#5a5c62}.btn-s:hover{border-color:#fff;color:#fff}
+.btn-w{background:#fff;color:#000}.btn-w:hover{background:#ececec;color:#000}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.stat{border:1px solid #26282c;border-radius:20px;background:#0d0e10;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.stat span{font-size:clamp(16px,1.4vw,19px);color:#C4C4C8;line-height:1.35}
+.sh{display:flex;flex-direction:column;gap:14px;max-width:900px}
+.sh h2{margin:0;font-size:clamp(32px,4.2vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.sh p{margin:0;font-size:clamp(19px,1.8vw,23px);line-height:1.45;color:#D8D8D8}
+.sec{display:flex;flex-direction:column;gap:clamp(24px,3.5vw,40px)}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(16px,2vw,24px)}
+.path{background:#111214;border:1px solid #26282c;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.pico{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#D0121E,#E41175);display:flex;align-items:center;justify-content:center;flex:none}
+.path h3{margin:0;font-size:clamp(26px,2.4vw,32px);font-weight:800}
+.path p{margin:0;font-size:clamp(18px,1.6vw,20px);line-height:1.5;color:#E6E6E8}
+.how{border-top:1px solid #26282c;padding-top:16px;margin-top:auto;display:flex;flex-direction:column;gap:4px;font-size:clamp(17px,1.5vw,19px);color:#C4C4C8;line-height:1.4}
+.how b{color:#fff}
+.path .btn{align-self:stretch;padding:0 18px}
+[data-card]>div:last-child{flex:1}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 20px;border:1px solid #2a2c30;border-radius:16px;background:#0d0e10;align-self:flex-start}
+.ctl label{font-size:clamp(16px,1.4vw,18px);font-weight:600;color:#D8D8D8}
+.ctl .hint{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:clamp(15px,1.3vw,17px);color:#C4C4C8}
+#playAll{width:48px;height:48px;border-radius:50%;border:none;background:linear-gradient(135deg,#D0121E,#E41175);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+#speed{width:min(240px,50vw);height:28px;accent-color:#E41175;cursor:pointer}
+#speedLabel{font-size:clamp(16px,1.4vw,18px);font-weight:700;width:52px;font-variant-numeric:tabular-nums}
+.lab-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:800;font-size:clamp(17px,1.5vw,19px);color:#fff;text-decoration:none;border-bottom:2px solid #E41175;align-self:flex-start;margin-top:auto;padding-top:6px}
+.lab-link:hover{color:#ff4fa0}
+.band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,3.4vw,40px);border-radius:24px;border:1px solid #E41175;background:linear-gradient(120deg,rgba(208,18,30,.18),rgba(228,17,117,.08) 60%,#0d0e10)}
+.band .btn{white-space:normal;text-align:center;padding:12px 24px;flex:0 1 auto}
+.band div{display:flex;flex-direction:column;gap:6px}
+.band strong{font-size:clamp(26px,2.8vw,38px);font-weight:800}
+.band span{font-size:clamp(17px,1.5vw,20px);color:#D8D8D8}
+footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:clamp(15px,1.3vw,18px);color:#C4C4C8;border-top:1px solid #26282c;padding-top:20px}
+[hidden]{display:none!important}
+@media (min-width:701px){.eco-hub .pl{transform:translate(-68%,-50%)!important}.eco-hub .pr{transform:translate(68%,-50%)!important}}
+@media (max-width:700px){.hub-c{padding:0 33%!important}.eco-hub .pill{padding:6px 10px!important;font-size:14px!important;gap:6px!important}.eco-hub .pl{transform:translate(-30%,-50%)!important}.eco-hub .pr{transform:translate(30%,-50%)!important}#root>svg{opacity:.28!important}.topbar .eyebrow i{display:none}.topbar .eyebrow{flex-wrap:wrap;gap:2px 10px;letter-spacing:.08em}.hero-c .btn{flex:1 1 100%}}
+[data-lang][aria-pressed=true]{background:linear-gradient(135deg,#D0121E,#E41175)!important}
+
+</style>
+</head>
+<body>
+<div id="root" style="width:100%;min-height:100vh;background:#000;color:#fff;font-family:Manrope,system-ui,sans-serif;position:relative;overflow:hidden;--ps:paused;--g:1s">
+<svg aria-hidden="true" width="620" height="620" viewBox="0 0 620 620" style="position: absolute; right: -180px; top: -200px; opacity: 0.55">
+    <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D0121E"></stop><stop offset="1" stop-color="#E41175"></stop></linearGradient></defs>
+    <g class="a" style="animation: spin calc(var(--g) * 60) linear infinite; transform-origin: 310px 310px">
+    <circle cx="310" cy="310" r="300" fill="none" stroke="url(#hg)" stroke-width="2" stroke-dasharray="380 40"></circle>
+    <circle cx="96" cy="420" r="6" fill="#E41175"></circle>
+    </g>
+    <circle cx="310" cy="310" r="230" fill="none" stroke="#2a2c30" stroke-width="1"></circle>
+    <circle cx="310" cy="310" r="160" fill="none" stroke="#2a2c30" stroke-width="1"></circle>
+    <g class="a" style="animation: spin calc(var(--g) * 30) linear infinite reverse; transform-origin: 310px 310px">
+    <circle cx="310" cy="310" r="90" fill="none" stroke="url(#hg)" stroke-width="1.5" stroke-dasharray="4 8"></circle>
+    <circle cx="470" cy="540" r="4" fill="#4E84C4"></circle>
+    </g>
+  </svg>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="eyebrow"><span>TCS PACE PORT™ SÃO PAULO</span><i></i><span>INSPER</span></div>
+    <div role="group" aria-label="Idioma / Language" style="display:flex;padding:4px;border:1px solid #34363b;border-radius:999px;background:#0d0e10"><button type="button" data-lang="PT" aria-pressed="false" style="min-width:52px;min-height:44px;padding:0 14px;border:none;border-radius:999px;background:transparent;color:#FFFFFF;font:700 clamp(15px,1.3vw,17px) Manrope,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer">PT</button><button type="button" data-lang="EN" aria-pressed="false" style="min-width:52px;min-height:44px;padding:0 14px;border:none;border-radius:999px;background:transparent;color:#FFFFFF;font:700 clamp(15px,1.3vw,17px) Manrope,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer">EN</button></div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-t">
+      <div class="eyebrow"><i></i><span>ECOSSISTEMA ABERTO</span></div>
+      <h1>Venha construir o futuro da IA com a gente</h1>
+      <p>Quatro laboratórios em um só ecossistema, dentro do campus do Insper. Há lugar para empresas, instituições, pesquisadores e alunos.</p>
+    </div>
+    <div class="hero-c">
+      <a class="btn btn-p" href="#participe">Quero participar<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a class="btn btn-s" href="#labs">Conhecer os 4 labs</a>
+    </div>
+    <div class="hero-h">
+      <div class="eco-hub" style="position: relative; width: min(clamp(300px, 38vw, 460px), calc(100vw - 72px)); aspect-ratio: 1; margin: 0 auto">
+          <svg aria-hidden="true" viewBox="0 0 400 400" width="100%" height="100%" style="position: absolute; inset: 0">
+            <defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D0121E"/><stop offset="1" stop-color="#E41175"/></linearGradient></defs>
+            <circle cx="200" cy="200" r="170" fill="none" stroke="#26282c" stroke-width="1.5"/>
+            <g style="animation: spin 40s linear infinite; transform-origin: 200px 200px; transform-box: view-box">
+              <circle cx="200" cy="200" r="170" fill="none" stroke="url(#eg)" stroke-width="2.5" stroke-dasharray="60 120" stroke-linecap="round"/>
+            </g>
+            <g style="animation: spin 60s linear infinite reverse; transform-origin: 200px 200px; transform-box: view-box">
+              <circle cx="200" cy="200" r="120" fill="none" stroke="#4E84C4" stroke-width="1.5" stroke-dasharray="3 9"/>
+            </g>
+            <circle cx="200" cy="200" r="92" fill="#111214" stroke="url(#eg)" stroke-width="3"/>
+          </svg>
+          <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; padding: 0 21%" class="hub-c">
+            <span style="font-size: clamp(15px, 1.1vw, 16px); letter-spacing: 0.14em; font-weight: 700; color: #C4C4C8">TCS × INSPER</span>
+            <span style="font-size: clamp(19px, 1.9vw, 25px); font-weight: 800; line-height: 1.1">PacePort Labs</span>
+            <span style="font-size: clamp(15px, 1.1vw, 16px); color: #C4C4C8">São Paulo</span>
+          </div>
+          <span style="position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #0d0e10; border: 1.5px solid #E41175; font-size: clamp(15px, 1.3vw, 17px); font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E41175; flex: none"></span>Endurance</span>
+          <span class="pill pr" style="position: absolute; top: 50%; right: 0; transform: translate(20%, -50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #0d0e10; border: 1.5px solid #E41175; font-size: clamp(15px, 1.3vw, 17px); font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E41175; flex: none"></span>Cyber</span>
+          <span style="position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #0d0e10; border: 1.5px solid #4E84C4; font-size: clamp(15px, 1.3vw, 17px); font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 50%; border: 2px solid #4E84C4; box-sizing: border-box; flex: none"></span>Media</span>
+          <span class="pill pl" style="position: absolute; top: 50%; left: 0; transform: translate(-20%, -50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #0d0e10; border: 1.5px solid #4E84C4; font-size: clamp(15px, 1.3vw, 17px); font-weight: 700; white-space: nowrap"><span style="width: 9px; height: 9px; border-radius: 50%; border: 2px solid #4E84C4; box-sizing: border-box; flex: none"></span>Physical AI</span>
+        </div>
+      <div class="chips"><span>Empresas</span><span>Instituições</span><span>Pesquisadores</span><span>Alunos</span></div>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="PacePort">
+    <div class="stat"><b>1.000+ m²</b><span>de centro de pesquisa e inovação</span></div>
+    <div class="stat"><b>4 labs</b><span>2 ativos · 2 em implementação</span></div>
+    <div class="stat"><b>Campus Insper</b><span>Vila Olímpia, São Paulo</span></div>
+    <div class="stat"><b>Rede global TCS</b><span>EUA · Reino Unido · França · Singapura · Japão</span></div>
+  </section>
+
+  <section class="sec" id="participe">
+    <div class="sh">
+      <div class="eyebrow"><i></i><span>ESCOLHA O SEU CAMINHO</span></div>
+      <h2>Como participar</h2>
+      <p>Conte o que você quer fazer e a gente conecta você ao laboratório certo.</p>
+    </div>
+    <div class="paths">
+      <article class="path">
+        <span class="pico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+        <h3>Empresas</h3>
+        <p>Traga desafios reais do seu negócio e cocrie soluções com IA ao lado de pesquisadores e alunos.</p>
+        <div class="how"><b>Como começar:</b><span>Descreva o desafio em poucas linhas.</span></div>
+        <a class="btn btn-p" href="https://www.tcs.com/what-we-do/pace-innovation/pace-port/tcs-pace-port-sao-paulo">Quero participar<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </article>
+      <article class="path">
+        <span class="pico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M2 10L12 3l10 7"/></svg></span>
+        <h3>Instituições</h3>
+        <p>Firme parcerias de pesquisa e conecte-se à rede global de Pace Ports da TCS.</p>
+        <div class="how"><b>Como começar:</b><span>Conte qual parceria você imagina.</span></div>
+        <a class="btn btn-p" href="https://www.tcs.com/what-we-do/pace-innovation/pace-port/tcs-pace-port-sao-paulo">Quero participar<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </article>
+      <article class="path">
+        <span class="pico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M8 11h6M11 8v6"/></svg></span>
+        <h3>Pesquisadores</h3>
+        <p>Desenvolva pesquisa aplicada com a estrutura dos labs e especialistas da TCS.</p>
+        <div class="how"><b>Como começar:</b><span>Envie uma ideia de projeto.</span></div>
+        <a class="btn btn-p" href="https://www.tcs.com/what-we-do/pace-innovation/pace-port/tcs-pace-port-sao-paulo">Quero participar<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </article>
+      <article class="path">
+        <span class="pico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+        <h3>Alunos</h3>
+        <p>Participe de projetos reais, ganhe experiência prática e aproxime-se do mercado.</p>
+        <div class="how"><b>Como começar:</b><span>Diga em qual lab quer atuar.</span></div>
+        <a class="btn btn-p" href="https://www.tcs.com/what-we-do/pace-innovation/pace-port/tcs-pace-port-sao-paulo">Quero participar<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="labs">
+    <div class="sh">
+      <div class="eyebrow"><i></i><span>OS LABORATÓRIOS</span></div>
+      <h2>Quatro laboratórios, um mesmo ecossistema</h2>
+    </div>
+    <div class="ctl">
+      <button type="button" id="playAll" aria-label="Pausar todas as animações"><span class="ic-pause"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></span><span class="ic-play" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M7 4 L20 12 L7 20 Z"/></svg></span></button>
+      <label for="speed">Velocidade</label>
+      <input id="speed" type="range" min="0.25" max="3" step="0.05" value="1">
+      <span id="speedLabel">1.00×</span>
+      <span class="hint"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4C4C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10a2 2 0 0 1 4 0v1"/><path d="M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4 14a2 2 0 0 1 3.4-2L9 14"/></svg><span>Passe o cursor ou o dedo para mudar o ritmo · toque para pausar</span></span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:clamp(18px,2.5vw,32px)">
+<article style="background: #111214; border: 1px solid #26282c; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column" data-card="e">
+      <div class="ill" data-ill="e" style="aspect-ratio: 540 / 210; min-height: 170px; background: radial-gradient(circle at 70% 40%, #2a0d1a 0%, #111214 70%); position: relative; cursor: pointer; touch-action: pan-y">
+        
+        <span style="position: absolute; top: 18px; right: 20px; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.55); border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span class="boost">1.0×</span></span>
+        <svg role="img" aria-label="Corredor numa esteira analisado por câmera e IA, animado" width="100%" height="100%" style="display: block" viewBox="0 0 540 210">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D0121E"></stop><stop offset="1" stop-color="#E41175"></stop></linearGradient></defs>
+          <rect x="150" y="168" width="250" height="14" rx="7" fill="none" stroke="#5a5c62" stroke-width="2"></rect>
+          <line x1="160" y1="175" x2="390" y2="175" stroke="#9E9FA3" stroke-width="2" stroke-dasharray="10 10" class="a" style="animation: dash calc(var(--d) * 1) linear infinite"></line>
+          <line x1="380" y1="168" x2="410" y2="90" stroke="#5a5c62" stroke-width="2"></line>
+          <rect x="398" y="78" width="40" height="16" rx="4" fill="none" stroke="#5a5c62" stroke-width="2"></rect>
+          <rect x="200" y="26" width="140" height="160" rx="6" fill="none" stroke="#4E84C4" stroke-width="1.5" stroke-dasharray="2 4"></rect>
+          <line x1="204" y1="30" x2="336" y2="30" stroke="#4E84C4" stroke-width="2" opacity="0.8" class="a" style="animation: scan calc(var(--d) * 4) ease-in-out infinite"></line>
+          <rect x="40" y="104" width="44" height="30" rx="6" fill="none" stroke="#FFFFFF" stroke-width="2"></rect><circle cx="62" cy="119" r="8" fill="none" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="62" cy="119" r="3" fill="#E41175" class="a" style="animation: pulse calc(var(--d) * 1.5) ease-in-out infinite"></circle>
+          <line x1="84" y1="112" x2="200" y2="44" stroke="#4E84C4" stroke-width="1.5" stroke-dasharray="4 5"></line><line x1="84" y1="128" x2="200" y2="170" stroke="#4E84C4" stroke-width="1.5" stroke-dasharray="4 5"></line>
+          <g class="fg" style="transition: transform 0.25s ease-out">
+          <ellipse cx="272" cy="170" id="rShadow" rx="24" ry="3" fill="#E41175" opacity="0.35"></ellipse>
+          <g stroke="#9E9FA3" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 26" opacity="0.6">
+            <line x1="206" y1="72" x2="246" y2="72" class="a" style="animation: dash calc(var(--d) * 0.5) linear infinite"></line><line x1="214" y1="98" x2="246" y2="98" class="a" style="animation: dash calc(var(--d) * 0.5) linear infinite; animation-delay: calc(var(--d) * -0.2)"></line><line x1="208" y1="124" x2="246" y2="124" class="a" style="animation: dash calc(var(--d) * 0.5) linear infinite; animation-delay: calc(var(--d) * -0.35)"></line>
+          </g>
+          <line data-run="bArmU" stroke="#8C1550" stroke-width="5" stroke-linecap="round"></line><line data-run="bArmF" stroke="#8C1550" stroke-width="4.5" stroke-linecap="round"></line>
+          <line data-run="bThigh" stroke="#8C1550" stroke-width="6" stroke-linecap="round"></line><line data-run="bShin" stroke="#8C1550" stroke-width="5" stroke-linecap="round"></line><line data-run="bFoot" stroke="#8C1550" stroke-width="4.5" stroke-linecap="round"></line>
+          <line data-run="torso" stroke="#E41175" stroke-width="7" stroke-linecap="round"></line>
+          <circle id="rHead" r="10" fill="#FFFFFF"></circle>
+          <line data-run="fThigh" stroke="#E41175" stroke-width="6" stroke-linecap="round"></line><line data-run="fShin" stroke="#E41175" stroke-width="5" stroke-linecap="round"></line><line data-run="fFoot" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"></line>
+          <line data-run="fArmU" stroke="#E41175" stroke-width="5" stroke-linecap="round"></line><line data-run="fArmF" stroke="#E41175" stroke-width="4.5" stroke-linecap="round"></line>
+          <circle data-joint="fThigh:1" r="4" fill="#FFFFFF"></circle><circle data-joint="torso:2" r="4" fill="#FFFFFF"></circle><circle data-joint="fThigh:2" r="3.5" fill="#FFFFFF"></circle><circle data-joint="fShin:2" r="3" fill="#FFFFFF"></circle><circle data-joint="fArmU:2" r="3.5" fill="#FFFFFF"></circle><circle data-joint="fArmF:2" r="3" fill="#FFFFFF"></circle>
+          </g>
+          <polyline points="440,160 460,140 475,150 492,118 508,126 520,100" fill="none" stroke="#E41175" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" class="a" style="animation: draw calc(var(--d) * 5) ease-out infinite"></polyline>
+          <text x="440" y="186" fill="#9E9FA3" font-size="12" font-family="Manrope, sans-serif">passada</text>
+        </svg>
+        <span style="position: absolute; top: 18px; left: 20px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(228,17,117,0.16); border: 1px solid #E41175; font-size: clamp(14px, 1.2vw, 16px); font-weight: 700; letter-spacing: 0.06em"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E41175"></span>ATIVO</span>
+      </div>
+      <div style="padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 18px">
+        <div>
+          <h2 style="margin: 0; font-size: clamp(30px, 3.2vw, 42px); font-weight: 800; letter-spacing: -0.01em">Endurance Lab</h2>
+          <div style="font-size: clamp(16px, 1.4vw, 19px); color: #C4C4C8; margin-top: 4px">também chamado Running Labs</div>
+        </div>
+        <p style="margin: 0; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.45; color: #E6E6E8">IA, dados e ciência do esporte aplicados à performance humana em esportes de resistência.</p>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E41175" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg></span>Esteira monitorada por câmeras</div>
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E41175" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>Modelos de IA analisam a passada</div>
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E41175" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>Diagnóstico e pontos de melhoria</div>
+        </div>
+        <div style="font-size: clamp(16px, 1.4vw, 19px); color: #C4C4C8"><span style="color: #FFFFFF; font-weight: 700">Público:</span> atletas e corredores amadores</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Biomecânica</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Visão computacional</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Métricas de desempenho</span>
+        </div>
+        <a class="lab-link" href="#participe">Participar deste lab<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </article>
+<article style="background: #111214; border: 1px solid #26282c; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column" data-card="c">
+      <div class="ill" data-ill="c" style="aspect-ratio: 540 / 210; min-height: 170px; background: radial-gradient(circle at 50% 50%, #2a0d1a 0%, #111214 70%); position: relative; cursor: pointer; touch-action: pan-y">
+        
+        <span style="position: absolute; top: 18px; right: 20px; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.55); border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span class="boost">1.0×</span></span>
+        <svg role="img" aria-label="Escudo com cadeado sobre uma rede de nós criptográficos, animado" width="100%" height="100%" style="display: block" viewBox="0 0 540 210">
+          <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E41175"></stop><stop offset="1" stop-color="#D0121E"></stop></linearGradient></defs>
+          <g stroke="#3a3c42" stroke-width="1.5" fill="none">
+            <line x1="60" y1="60" x2="160" y2="40"></line><line x1="160" y1="40" x2="200" y2="110"></line><line x1="60" y1="60" x2="110" y2="150"></line><line x1="110" y1="150" x2="200" y2="110"></line>
+            <line x1="340" y1="110" x2="390" y2="40"></line><line x1="390" y1="40" x2="480" y2="70"></line><line x1="480" y1="70" x2="440" y2="160"></line><line x1="440" y1="160" x2="340" y2="110"></line>
+          </g>
+          <g stroke="#E41175" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="6 34">
+            <line x1="60" y1="60" x2="160" y2="40" class="a" style="animation: dash calc(var(--d) * 1) linear infinite"></line><line x1="110" y1="150" x2="200" y2="110" class="a" style="animation: dash calc(var(--d) * 1) linear infinite; animation-delay: calc(var(--d) * -0.5)"></line>
+            <line x1="390" y1="40" x2="480" y2="70" class="a" style="animation: dash calc(var(--d) * 1) linear infinite; animation-delay: calc(var(--d) * -0.3)"></line><line x1="440" y1="160" x2="340" y2="110" class="a" style="animation: dash calc(var(--d) * 1) linear infinite; animation-delay: calc(var(--d) * -0.7)"></line>
+          </g>
+          <line x1="200" y1="110" x2="226" y2="108" stroke="#4E84C4" stroke-width="1.5" stroke-dasharray="3 4"></line><line x1="314" y1="108" x2="340" y2="110" stroke="#4E84C4" stroke-width="1.5" stroke-dasharray="3 4"></line>
+          <g fill="#111214" stroke="#9E9FA3" stroke-width="2"><circle cx="60" cy="60" r="6" class="a" style="animation: pulse calc(var(--d) * 1) ease-in-out infinite"></circle><circle cx="160" cy="40" r="6" class="a" style="animation: pulse calc(var(--d) * 1) ease-in-out infinite; animation-delay: calc(var(--d) * -0.3)"></circle><circle cx="110" cy="150" r="6" class="a" style="animation: pulse calc(var(--d) * 1) ease-in-out infinite; animation-delay: calc(var(--d) * -0.6)"></circle><circle cx="390" cy="40" r="6" class="a" style="animation: pulse calc(var(--d) * 1) ease-in-out infinite; animation-delay: calc(var(--d) * -0.2)"></circle><circle cx="480" cy="70" r="6" class="a" style="animation: pulse calc(var(--d) * 1) ease-in-out infinite; animation-delay: calc(var(--d) * -0.5)"></circle><circle cx="440" cy="160" r="6" class="a" style="animation: pulse calc(var(--d) * 1) ease-in-out infinite; animation-delay: calc(var(--d) * -0.8)"></circle></g>
+          <g fill="#4E84C4"><circle cx="200" cy="110" r="6"></circle><circle cx="340" cy="110" r="6"></circle></g>
+          <circle cx="270" cy="102" r="70" fill="none" stroke="#E41175" stroke-width="2" class="a" style="animation: ring calc(var(--d) * 1.4) ease-out infinite; transform-origin: 270px 102px"></circle>
+          <g class="fg" style="transition: transform 0.25s ease-out">
+          <path d="M270 24 L318 42 V100 C318 140 296 166 270 180 C244 166 222 140 222 100 V42 Z" fill="#1a0a12" stroke="url(#g2)" stroke-width="3"></path>
+          <rect x="252" y="96" width="36" height="30" rx="5" fill="none" stroke="#FFFFFF" stroke-width="2.5"></rect>
+          <path d="M259 96 V86 a11 11 0 0 1 22 0 V96" fill="none" stroke="#FFFFFF" stroke-width="2.5" class="a" style="animation: lock calc(var(--d) * 1.4) ease-in-out infinite"></path>
+          <circle cx="270" cy="110" r="3.5" fill="#FFFFFF"></circle>
+          </g>
+          <text x="40" y="196" fill="#6f7176" font-size="12" font-family="monospace">TLS 1.3 · ML-KEM</text>
+          <text x="410" y="196" fill="#6f7176" font-size="12" font-family="monospace" class="a" style="animation: pulse calc(var(--d) * 0.8) ease-in-out infinite">0x7F·A3·9C</text>
+        </svg>
+        <span style="position: absolute; top: 18px; left: 20px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(228,17,117,0.16); border: 1px solid #E41175; font-size: clamp(14px, 1.2vw, 16px); font-weight: 700; letter-spacing: 0.06em"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E41175"></span>ATIVO · DESDE 1º/12/2026</span>
+      </div>
+      <div style="padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 18px">
+        <div>
+          <h2 style="margin: 0; font-size: clamp(30px, 3.2vw, 42px); font-weight: 800; letter-spacing: -0.01em">Cyber Lab</h2>
+          <div style="font-size: clamp(16px, 1.4vw, 19px); color: #C4C4C8; margin-top: 4px">coordenação de Rodolfo Avelino</div>
+        </div>
+        <p style="margin: 0; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.45; color: #E6E6E8">Pesquisa aplicada em cibersegurança, aproximando professores, estudantes e mercado.</p>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E41175" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>Pesquisa conjunta Insper + TCS</div>
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E41175" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="M21 2l-9.6 9.6"></path><path d="M15.5 7.5l3 3L22 7l-3-3"></path></svg></span>1ª pesquisa: TLS pós-quântico</div>
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E41175" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg></span>Presença em fóruns setoriais</div>
+        </div>
+        <div style="font-size: clamp(16px, 1.4vw, 19px); color: #C4C4C8"><span style="color: #FFFFFF; font-weight: 700">Parceiros:</span> Insper · TCS · Hub Paulo Cunha</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Criptografia pós-quântica</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Crimes cibernéticos</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Riscos em logística</span>
+        </div>
+        <a class="lab-link" href="#participe">Participar deste lab<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </article>
+<article style="background: #111214; border: 1px solid #26282c; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column" data-card="m">
+      <div class="ill" data-ill="m" style="aspect-ratio: 540 / 210; min-height: 170px; background: radial-gradient(circle at 40% 50%, #0d1a2a 0%, #111214 70%); position: relative; cursor: pointer; touch-action: pan-y">
+        
+        <span style="position: absolute; top: 18px; right: 20px; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.55); border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span class="boost">1.0×</span></span>
+        <svg role="img" aria-label="Tela de vídeo, ondas de áudio e microfone de estúdio, animados" width="100%" height="100%" style="display: block" viewBox="0 0 540 210">
+          <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D0121E"></stop><stop offset="1" stop-color="#E41175"></stop></linearGradient></defs>
+          <g stroke="#4E84C4" stroke-width="4" stroke-linecap="round"><line x1="40" y1="95" x2="40" y2="110" class="a" style="animation: eq calc(var(--d) * 0.6) ease-in-out infinite; animation-delay: calc(var(--d) * -0.0); transform-origin: 40px 102px"></line><line x1="54" y1="80" x2="54" y2="125" class="a" style="animation: eq calc(var(--d) * 0.6) ease-in-out infinite; animation-delay: calc(var(--d) * -0.13); transform-origin: 54px 102px"></line><line x1="68" y1="70" x2="68" y2="135" class="a" style="animation: eq calc(var(--d) * 0.6) ease-in-out infinite; animation-delay: calc(var(--d) * -0.26); transform-origin: 68px 102px"></line><line x1="82" y1="88" x2="82" y2="117" class="a" style="animation: eq calc(var(--d) * 0.6) ease-in-out infinite; animation-delay: calc(var(--d) * -0.39); transform-origin: 82px 102px"></line><line x1="96" y1="76" x2="96" y2="129" class="a" style="animation: eq calc(var(--d) * 0.6) ease-in-out infinite; animation-delay: calc(var(--d) * -0.52); transform-origin: 96px 102px"></line><line x1="110" y1="92" x2="110" y2="113" class="a" style="animation: eq calc(var(--d) * 0.6) ease-in-out infinite; animation-delay: calc(var(--d) * -0.65); transform-origin: 110px 102px"></line><line x1="124" y1="98" x2="124" y2="107" class="a" style="animation: eq calc(var(--d) * 0.6) ease-in-out infinite; animation-delay: calc(var(--d) * -0.78); transform-origin: 124px 102px"></line></g>
+          <g class="fg" style="transition: transform 0.25s ease-out">
+          <rect x="150" y="34" width="230" height="136" rx="12" fill="#0b0c0e" stroke="#5a5c62" stroke-width="2"></rect>
+          <circle cx="265" cy="102" r="30" fill="none" stroke="#E41175" stroke-width="2" class="a" style="animation: ring calc(var(--d) * 2) ease-out infinite; transform-origin: 265px 102px"></circle>
+          <circle cx="265" cy="102" r="30" fill="url(#g3)"></circle>
+          <path d="M256 88 L280 102 L256 116 Z" fill="#FFFFFF"></path>
+          <line x1="170" y1="152" x2="360" y2="152" stroke="#34363b" stroke-width="4" stroke-linecap="round"></line>
+          <line x1="170" y1="152" x2="360" y2="152" stroke="#4E84C4" stroke-width="4" stroke-linecap="round" class="a" style="animation: prog calc(var(--d) * 6) linear infinite; transform-origin: 170px 152px"></line>
+          </g>
+          <rect x="430" y="50" width="34" height="62" rx="17" fill="none" stroke="#FFFFFF" stroke-width="2.5"></rect>
+          <path d="M418 98 a29 29 0 0 0 58 0" fill="none" stroke="#FFFFFF" stroke-width="2.5"></path>
+          <line x1="447" y1="127" x2="447" y2="150" stroke="#FFFFFF" stroke-width="2.5"></line><line x1="430" y1="150" x2="464" y2="150" stroke="#FFFFFF" stroke-width="2.5"></line>
+          <g fill="#E41175"><circle cx="410" cy="44" r="3" class="a" style="animation: pulse calc(var(--d) * 1) ease-in-out infinite"></circle><circle cx="492" cy="70" r="3" class="a" style="animation: pulse calc(var(--d) * 1) ease-in-out infinite; animation-delay: calc(var(--d) * -0.4)"></circle><circle cx="400" cy="140" r="2" class="a" style="animation: pulse calc(var(--d) * 1) ease-in-out infinite; animation-delay: calc(var(--d) * -0.7)"></circle></g>
+        </svg>
+        <span style="position: absolute; top: 18px; left: 20px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(78,132,196,0.16); border: 1px solid #4E84C4; font-size: clamp(14px, 1.2vw, 16px); font-weight: 700; letter-spacing: 0.06em"><span style="width: 8px; height: 8px; border-radius: 50%; border: 2px solid #4E84C4; box-sizing: border-box"></span>EM IMPLEMENTAÇÃO</span>
+      </div>
+      <div style="padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 18px">
+        <div>
+          <h2 style="margin: 0; font-size: clamp(30px, 3.2vw, 42px); font-weight: 800; letter-spacing: -0.01em">Media Lab</h2>
+          <div style="font-size: clamp(16px, 1.4vw, 19px); color: #C4C4C8; margin-top: 4px">ajude a moldar este lab</div>
+        </div>
+        <p style="margin: 0; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.45; color: #E6E6E8">IA aplicada à criação, distribuição e análise de conteúdo e mídia.</p>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E84C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.5"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg></span>Estúdio com IA generativa</div>
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E84C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>Análise de audiência com IA</div>
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E84C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span>Teste de novos formatos</div>
+        </div>
+        <div style="font-size: clamp(16px, 1.4vw, 19px); color: #C4C4C8"><span style="color: #FFFFFF; font-weight: 700">Público:</span> estudantes, pesquisadores e empresas-membro</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">IA generativa audiovisual</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Detecção de deepfakes</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Comunicação científica</span>
+        </div>
+        <a class="lab-link" href="#participe">Ajude a moldar este lab<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </article>
+<article style="background: #111214; border: 1px solid #26282c; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column" data-card="p">
+      <div class="ill" data-ill="p" style="aspect-ratio: 540 / 210; min-height: 170px; background: radial-gradient(circle at 60% 50%, #0d1a2a 0%, #111214 70%); position: relative; cursor: pointer; touch-action: pan-y">
+        
+        <span style="position: absolute; top: 18px; right: 20px; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.55); border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span class="boost">1.0×</span></span>
+        <svg role="img" aria-label="Braço robótico pegando um cubo, com anéis de sensores, animado" width="100%" height="100%" style="display: block" viewBox="0 0 540 210">
+          <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D0121E"></stop><stop offset="1" stop-color="#E41175"></stop></linearGradient></defs>
+          <line x1="120" y1="186" x2="440" y2="186" stroke="#34363b" stroke-width="2"></line>
+          <circle cx="340" cy="153" r="40" fill="none" stroke="#4E84C4" stroke-width="1.5" class="a" style="animation: ring calc(var(--d) * 1) ease-out infinite; transform-origin: 340px 153px"></circle>
+          <circle cx="340" cy="153" r="40" fill="none" stroke="#4E84C4" stroke-width="1" class="a" style="animation: ring calc(var(--d) * 1) ease-out infinite; animation-delay: calc(var(--d) * -0.5); transform-origin: 340px 153px"></circle>
+          <g class="fg" style="transition: transform 0.25s ease-out">
+          <g class="a" style="animation: bob calc(var(--d) * 1) ease-in-out infinite">
+          <path d="M318 140 L340 130 L362 140 L362 166 L340 176 L318 166 Z" fill="none" stroke="#4E84C4" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M318 140 L340 150 L362 140 M340 150 V176" fill="none" stroke="#4E84C4" stroke-width="2" stroke-linejoin="round"></path>
+          </g>
+          </g>
+          <rect x="170" y="164" width="70" height="22" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2.5"></rect>
+          <g class="a" style="animation: armA calc(var(--d) * 1) ease-in-out infinite; transform-origin: 205px 164px">
+            <line x1="205" y1="164" x2="230" y2="88" stroke="url(#g4)" stroke-width="10" stroke-linecap="round"></line>
+            <g class="a" style="animation: armB calc(var(--d) * 1) ease-in-out infinite; transform-origin: 230px 88px">
+              <line x1="230" y1="88" x2="320" y2="64" stroke="url(#g4)" stroke-width="9" stroke-linecap="round"></line>
+              <line x1="320" y1="64" x2="340" y2="112" stroke="url(#g4)" stroke-width="7" stroke-linecap="round"></line>
+              <path d="M328 112 L328 126 M352 112 L352 126 M328 112 H352" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="320" cy="64" r="8" fill="#111214" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            </g>
+            <circle cx="230" cy="88" r="9" fill="#111214" stroke="#FFFFFF" stroke-width="2.5"></circle>
+          </g>
+          <circle cx="205" cy="164" r="9" fill="#111214" stroke="#FFFFFF" stroke-width="2.5"></circle>
+          <g stroke="#5a5c62" stroke-width="1.5" fill="none"><rect x="440" y="40" width="56" height="40" rx="6"></rect><line x1="452" y1="52" x2="484" y2="52" class="a" style="animation: pulse calc(var(--d) * 0.6) ease-in-out infinite"></line><line x1="452" y1="60" x2="476" y2="60" class="a" style="animation: pulse calc(var(--d) * 0.6) ease-in-out infinite; animation-delay: calc(var(--d) * -0.2)"></line><line x1="452" y1="68" x2="480" y2="68" class="a" style="animation: pulse calc(var(--d) * 0.6) ease-in-out infinite; animation-delay: calc(var(--d) * -0.4)"></line></g>
+          <line x1="440" y1="80" x2="392" y2="128" stroke="#4E84C4" stroke-width="1.5" stroke-dasharray="3 4" class="a" style="animation: dash calc(var(--d) * 1) linear infinite"></line>
+          <text x="60" y="60" fill="#6f7176" font-size="12" font-family="monospace">x: 0.42 y: 0.17</text>
+          <text x="60" y="78" fill="#6f7176" font-size="12" font-family="monospace" class="a" style="animation: pulse calc(var(--d) * 0.5) ease-in-out infinite">grip: 0.86</text>
+        </svg>
+        <span style="position: absolute; top: 18px; left: 20px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(78,132,196,0.16); border: 1px solid #4E84C4; font-size: clamp(14px, 1.2vw, 16px); font-weight: 700; letter-spacing: 0.06em"><span style="width: 8px; height: 8px; border-radius: 50%; border: 2px solid #4E84C4; box-sizing: border-box"></span>EM IMPLEMENTAÇÃO</span>
+      </div>
+      <div style="padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 18px">
+        <div>
+          <h2 style="margin: 0; font-size: clamp(30px, 3.2vw, 42px); font-weight: 800; letter-spacing: -0.01em">Physical AI Lab</h2>
+          <div style="font-size: clamp(16px, 1.4vw, 19px); color: #C4C4C8; margin-top: 4px">ajude a moldar este lab</div>
+        </div>
+        <p style="margin: 0; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.45; color: #E6E6E8">IA no mundo físico: robôs, sensores e sistemas autônomos que percebem, decidem e agem.</p>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E84C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg></span>Bancada de robótica e sensores</div>
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E84C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span>Simulação e gêmeos digitais</div>
+          <div style="display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 20px); color: #D8D8D8"><span style="width: 44px; height: 44px; border-radius: 12px; background: #1d1f23; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4E84C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>Provas de conceito com empresas</div>
+        </div>
+        <div style="font-size: clamp(16px, 1.4vw, 19px); color: #C4C4C8"><span style="color: #FFFFFF; font-weight: 700">Público:</span> engenharia, pesquisa e indústria</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Robótica</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Fusão de sensores</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #34363b; font-size: clamp(14px, 1.2vw, 16px); color: #D8D8D8">Gêmeos digitais</span>
+        </div>
+        <a class="lab-link" href="#participe">Ajude a moldar este lab<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div>
+      <strong>Vamos conversar?</strong>
+      <span>Campus Insper Vila Olímpia · 2º andar · São Paulo</span>
+    </div>
+    <a class="btn btn-w" href="https://www.tcs.com/what-we-do/pace-innovation/pace-port/tcs-pace-port-sao-paulo">Conheça o TCS Pace Port São Paulo<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+  </section>
+
+  <footer><span>TCS Pace Port™ São Paulo · Tata Consultancy Services + Insper</span></footer>
+</div>
+</div>
+<script>
+var EN = {"Quatro laboratórios temáticos que levam a inteligência artificial da pesquisa à prática, unindo academia e mercado.": "Four thematic labs taking artificial intelligence from research to practice, bringing academia and industry together.", "labs ativos": "active labs", "em implementação": "in implementation", "Animar todas as ilustrações": "Animate all illustrations", "Pausar todas as animações": "Pause all animations", "Velocidade": "Speed", "Toque ou clique numa ilustração para iniciar ou pausar · mova o cursor ou o dedo para mudar o ritmo": "Tap or click an illustration to start or pause · move your cursor or finger to change the pace", "Toque ou clique para animar": "Tap or click to animate", "Corredor numa esteira analisado por câmera e IA, animado": "Runner on a treadmill analysed by camera and AI, animated", "passada": "stride", "ATIVO": "ACTIVE", "também chamado Running Labs": "also known as Running Labs", "IA, dados e ciência do esporte aplicados à performance humana em esportes de resistência.": "AI, data and sports science applied to human performance in endurance sports.", "Esteira monitorada por câmeras": "Camera-monitored treadmill", "Modelos de IA analisam a passada": "AI models analyse the stride", "Diagnóstico e pontos de melhoria": "Diagnosis and points to improve", "Público:": "Audience:", "atletas e corredores amadores": "athletes and amateur runners", "Biomecânica": "Biomechanics", "Visão computacional": "Computer vision", "Métricas de desempenho": "Performance metrics", "Escudo com cadeado sobre uma rede de nós criptográficos, animado": "Shield with a padlock over a network of cryptographic nodes, animated", "ATIVO · DESDE 1º/12/2026": "ACTIVE · SINCE DEC 1, 2026", "coordenação de Rodolfo Avelino": "coordinated by Rodolfo Avelino", "Pesquisa aplicada em cibersegurança, aproximando professores, estudantes e mercado.": "Applied cybersecurity research connecting faculty, students and industry.", "Pesquisa conjunta Insper + TCS": "Joint Insper + TCS research", "1ª pesquisa: TLS pós-quântico": "1st study: post-quantum TLS", "Presença em fóruns setoriais": "Presence at industry forums", "Parceiros:": "Partners:", "Criptografia pós-quântica": "Post-quantum cryptography", "Crimes cibernéticos": "Cybercrime", "Riscos em logística": "Logistics risks", "Tela de vídeo, ondas de áudio e microfone de estúdio, animados": "Video screen, audio waves and studio microphone, animated", "EM IMPLEMENTAÇÃO": "IN IMPLEMENTATION", "proposta em validação": "proposal under review", "IA aplicada à criação, distribuição e análise de conteúdo e mídia.": "AI applied to creating, distributing and analysing content and media.", "Estúdio com IA generativa": "Generative AI studio", "Análise de audiência com IA": "AI audience analytics", "Teste de novos formatos": "Testing new formats", "estudantes, pesquisadores e empresas-membro": "students, researchers and member companies", "IA generativa audiovisual": "Generative AI for video and audio", "Detecção de deepfakes": "Deepfake detection", "Comunicação científica": "Science communication", "Braço robótico pegando um cubo, com anéis de sensores, animado": "Robotic arm picking up a cube, with sensor rings, animated", "IA no mundo físico: robôs, sensores e sistemas autônomos que percebem, decidem e agem.": "AI in the physical world: robots, sensors and autonomous systems that perceive, decide and act.", "Bancada de robótica e sensores": "Robotics and sensor test bench", "Simulação e gêmeos digitais": "Simulation and digital twins", "Provas de conceito com empresas": "Proofs of concept with companies", "engenharia, pesquisa e indústria": "engineering, research and industry", "Robótica": "Robotics", "Fusão de sensores": "Sensor fusion", "Gêmeos digitais": "Digital twins", "ECOSSISTEMA ABERTO": "OPEN ECOSYSTEM", "Venha construir o futuro da IA com a gente": "Come build the future of AI with us", "O PacePort Labs conecta a TCS e o Insper a quem quer transformar pesquisa em impacto real. Há espaço para empresas, instituições, pesquisadores e alunos.": "PacePort Labs connects TCS and Insper with everyone who wants to turn research into real impact. There is room for companies, institutions, researchers and students.", "Empresas": "Companies", "Traga desafios reais do seu negócio e cocrie soluções com IA ao lado de pesquisadores e alunos.": "Bring real business challenges and co-create AI solutions alongside researchers and students.", "Instituições": "Institutions", "Firme parcerias de pesquisa e conecte-se à rede global de Pace Ports da TCS.": "Form research partnerships and connect to the global TCS Pace Port network.", "Pesquisadores": "Researchers", "Desenvolva pesquisa aplicada com a estrutura dos labs e especialistas da TCS.": "Do applied research with the labs’ facilities and TCS experts.", "Alunos": "Students", "Participe de projetos reais, ganhe experiência prática e aproxime-se do mercado.": "Join real projects, gain hands-on experience and get closer to industry.", "Quer participar?": "Want to take part?", "Rua Quatá, 67 · 2º andar · Vila Olímpia, São Paulo": "Rua Quatá, 67 · 2nd floor · Vila Olímpia, São Paulo, Brazil", "Conheça o TCS Pace Port São Paulo": "Visit TCS Pace Port São Paulo", "Media Lab e Physical AI Lab: conteúdo em validação · dez/2026": "Media Lab and Physical AI Lab: content under review · Dec 2026", "PacePort Labs — TCS Pace Port São Paulo": "PacePort Labs — TCS Pace Port São Paulo", "Quatro laboratórios em um só ecossistema, dentro do campus do Insper. Há lugar para empresas, instituições, pesquisadores e alunos.": "Four labs in one ecosystem, inside Insper’s campus. There is room for companies, institutions, researchers and students.", "Quero participar": "I want to take part", "Conhecer os 4 labs": "Explore the 4 labs", "1.000+ m²": "1,000+ m²", "de centro de pesquisa e inovação": "research and innovation center", "4 labs": "4 labs", "2 ativos · 2 em implementação": "2 active · 2 in implementation", "Campus Insper": "Insper campus", "Rede global TCS": "TCS global network", "EUA · Reino Unido · França · Singapura · Japão": "USA · UK · France · Singapore · Japan", "ESCOLHA O SEU CAMINHO": "CHOOSE YOUR PATH", "Como participar": "How to take part", "Conte o que você quer fazer e a gente conecta você ao laboratório certo.": "Tell us what you want to do and we will connect you to the right lab.", "Como começar:": "How to start:", "Descreva o desafio em poucas linhas.": "Describe the challenge in a few lines.", "Conte qual parceria você imagina.": "Tell us what partnership you have in mind.", "Envie uma ideia de projeto.": "Send a project idea.", "Diga em qual lab quer atuar.": "Tell us which lab you want to join.", "OS LABORATÓRIOS": "THE LABS", "Quatro laboratórios, um mesmo ecossistema": "Four labs, one ecosystem", "Passe o cursor ou o dedo para mudar o ritmo · toque para pausar": "Move your cursor or finger to change the pace · tap to pause", "ajude a moldar este lab": "help shape this lab", "Participar deste lab": "Join this lab", "Ajude a moldar este lab": "Help shape this lab", "Vamos conversar?": "Shall we talk?", "Campus Insper Vila Olímpia · 2º andar · São Paulo": "Insper Vila Olímpia campus · 2nd floor · São Paulo, Brazil", "PacePort Labs — Participe do ecossistema": "PacePort Labs — Join the ecosystem"};
+var LANG = 'pt';
+function tr(pt) { return LANG === 'en' && EN[pt] ? EN[pt] : pt; }
+(function () {
+  var texts = [], attrs = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) { var p = n.parentNode && n.parentNode.nodeName; return (p === 'SCRIPT' || p === 'STYLE') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+  });
+  var n;
+  while ((n = walker.nextNode())) {
+    var key = n.nodeValue.replace(/\s+/g, ' ').trim();
+    if (EN[key]) texts.push({ node: n, pt: n.nodeValue, key: key });
+  }
+  document.querySelectorAll('[aria-label]').forEach(function (el) {
+    var v = el.getAttribute('aria-label');
+    if (EN[v] && el.id !== 'playAll') attrs.push({ el: el, pt: v });
+  });
+  var titlePt = document.title;
+  window.setLang = function (l) {
+    LANG = l;
+    texts.forEach(function (t) {
+      if (l === 'pt') { t.node.nodeValue = t.pt; return; }
+      var lead = t.pt.match(/^\s*/)[0], tail = t.pt.match(/\s*$/)[0];
+      t.node.nodeValue = lead + EN[t.key] + tail;
+    });
+    attrs.forEach(function (a) { a.el.setAttribute('aria-label', tr(a.pt)); });
+    document.title = tr(titlePt);
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang').toLowerCase() === l)); });
+    if (window.refreshUI) window.refreshUI();
+  };
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang').toLowerCase()); });
+  });
+  var prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+  setLang(String(prefs[0] || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
+})();
+</script>
+<script>
+(function () {
+var root = document.getElementById('root');
+var state = { speed: 1, ph: 0, cards: {} };
+var base = { e: 0.75, c: 1.6, m: 0.9, p: 2.4 };
+var keys = ['e', 'c', 'm', 'p'];
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+keys.forEach(function (k) { state.cards[k] = { b: 1, on: !reduce }; });
+function card(k) { return document.querySelector('[data-card="' + k + '"]'); }
+function apply() {
+  var anyOn = false;
+  keys.forEach(function (k) {
+    var c = state.cards[k], el = card(k), rate = state.speed * c.b;
+    el.style.setProperty('--d', (base[k] / rate).toFixed(3) + 's');
+    el.style.setProperty('--ps', c.on ? 'running' : 'paused');
+    el.querySelector('.boost').textContent = rate.toFixed(1) + '×';
+    if (c.on) anyOn = true;
+  });
+  root.style.setProperty('--ps', anyOn ? 'running' : 'paused');
+  root.style.setProperty('--g', (1 / state.speed).toFixed(3) + 's');
+  document.querySelector('.ic-pause').hidden = !anyOn;
+  document.querySelector('.ic-play').hidden = anyOn;
+  document.getElementById('playAll').setAttribute('aria-label', tr(anyOn ? 'Pausar todas as animações' : 'Animar todas as ilustrações'));
+  document.getElementById('speedLabel').textContent = state.speed.toFixed(2) + '×';
+}
+keys.forEach(function (k) {
+  var ill = document.querySelector('[data-ill="' + k + '"]');
+  var fg = ill.querySelector('.fg');
+  ill.addEventListener('click', function () { state.cards[k].on = !state.cards[k].on; apply(); });
+  ill.addEventListener('pointermove', function (ev) {
+    var r = ill.getBoundingClientRect();
+    var x = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+    var y = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+    state.cards[k].b = 0.3 + x * 2.7;
+    if (fg) fg.style.transform = 'translate(' + ((x - 0.5) * 18).toFixed(1) + 'px,' + ((y - 0.5) * 10).toFixed(1) + 'px)';
+    apply();
+  });
+  ill.addEventListener('pointerleave', function () { state.cards[k].b = 1; if (fg) fg.style.transform = ''; apply(); });
+});
+document.getElementById('playAll').addEventListener('click', function () {
+  var on = !keys.some(function (k) { return state.cards[k].on; });
+  keys.forEach(function (k) { state.cards[k].on = on; });
+  apply();
+});
+document.getElementById('speed').addEventListener('input', function (ev) { state.speed = parseFloat(ev.target.value); apply(); });
+
+function pose() {
+  var s = state;
+const ph = s.ph || 0;
+const TAU = Math.PI * 2;
+const rad = (a) => a * Math.PI / 180;
+const seg = (p, len, a) => ({ x: p.x + len * Math.sin(rad(a)), y: p.y + len * Math.cos(rad(a)) });
+const L = (a, b) => ({ x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1) });
+const hip = { x: 268, y: 110 + 2 * Math.cos(2 * TAU * ph) };
+const lean = 12;
+const sh = seg(hip, 40, 180 - lean);
+const headP = seg(hip, 57, 180 - lean);
+const GROUND = 167;
+const leg = (q) => {
+q = ((q % 1) + 1) % 1;
+let ax, ay, fa;
+if (q >= 0.25 && q < 0.75) {
+const u = (q - 0.25) / 0.5;
+ax = hip.x + 20 - 42 * u; ay = GROUND; fa = 0;
+} else {
+const u = (q >= 0.75 ? q - 0.75 : q + 0.25) / 0.5;
+ax = hip.x - 22 + 42 * (1 - Math.cos(Math.PI * u)) / 2;
+ay = GROUND - 30 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.15)), 0.8);
+fa = 35 * Math.sin(Math.PI * u);
+}
+const L1 = 31, L2 = 30;
+let dx = ax - hip.x, dy = ay - hip.y;
+let d = Math.hypot(dx, dy);
+if (d > L1 + L2 - 0.5) { const k = (L1 + L2 - 0.5) / d; dx *= k; dy *= k; d = L1 + L2 - 0.5; }
+const base = Math.atan2(dy, dx);
+const al = Math.acos(Math.min(1, Math.max(-1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))));
+const knee = { x: hip.x + L1 * Math.cos(base - al), y: hip.y + L1 * Math.sin(base - al) };
+const ank = { x: hip.x + dx, y: hip.y + dy };
+const toe = { x: ank.x + 11 * Math.cos(rad(fa)), y: ank.y + 11 * Math.sin(rad(fa)) };
+return { thigh: L(hip, knee), shin: L(knee, ank), foot: L(ank, toe) };
+};
+const arm = (q) => {
+const up = -34 * Math.sin(TAU * q);
+const el = seg(sh, 22, up);
+const fa = up + 80 + 18 * Math.max(0, Math.sin(TAU * q));
+const hand = seg(el, 20, fa);
+return { u: L(sh, el), f: L(el, hand) };
+};
+const fl = leg(ph), bl = leg(ph + 0.5), fa = arm(ph), ba = arm(ph + 0.5);
+
+  var parts = { fThigh: fl.thigh, fShin: fl.shin, fFoot: fl.foot, bThigh: bl.thigh, bShin: bl.shin, bFoot: bl.foot,
+    fArmU: fa.u, fArmF: fa.f, bArmU: ba.u, bArmF: ba.f, torso: L(hip, sh) };
+  document.querySelectorAll('[data-run]').forEach(function (el) {
+    var p = parts[el.getAttribute('data-run')];
+    el.setAttribute('x1', p.x1); el.setAttribute('y1', p.y1); el.setAttribute('x2', p.x2); el.setAttribute('y2', p.y2);
+  });
+  document.querySelectorAll('[data-joint]').forEach(function (el) {
+    var a = el.getAttribute('data-joint').split(':'), p = parts[a[0]];
+    el.setAttribute('cx', p['x' + a[1]]); el.setAttribute('cy', p['y' + a[1]]);
+  });
+  var h = document.getElementById('rHead'); h.setAttribute('cx', headP.x.toFixed(1)); h.setAttribute('cy', headP.y.toFixed(1));
+  document.getElementById('rShadow').setAttribute('rx', (24 + 4 * Math.cos(2 * TAU * ph)).toFixed(1));
+}
+var last = performance.now();
+function tick(now) {
+  var dt = Math.min(0.1, (now - last) / 1000); last = now;
+  var c = state.cards.e;
+  if (c.on) { state.ph = (state.ph + dt * state.speed * c.b / 0.75) % 1; pose(); }
+  requestAnimationFrame(tick);
+}
+window.refreshUI = apply; apply(); pose(); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
